@@ -27,11 +27,12 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 
 ALLOWED_HOSTS = os.environ.get(
     "ALLOWED_HOSTS",
-    "127.0.0.1,localhost",
-    "https://savora-x9vc.onrender.com/"
+    "127.0.0.1,localhost,savora-x9vc.onrender.com"
 ).split(",")
 # Application definition
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://savora-x9vc.onrender.com",
+]
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
